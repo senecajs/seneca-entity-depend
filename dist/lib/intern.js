@@ -1,8 +1,6 @@
 /* Copyright (c) 2020 voxgig and other contributors, MIT License */
-/* $lab:coverage:off$ */
 'use strict';
 Object.defineProperty(exports, "__esModule", { value: true });
-/* $lab:coverage:on$ */
 const intern = {
     // TODO: move this to entity/util export
     // TODO: parse prefix => always pure and sync, resolve prefix => async
@@ -24,7 +22,6 @@ const intern = {
         return id;
     },
     // Look up entity by unique field value (say user.email)
-    // Depends on seneca-promisify
     async resolve_entity_id(seneca, msg, name, opts) {
         let id = intern.parse_entity_id(seneca, msg, name, { fail: false, ...opts });
         let field = null;

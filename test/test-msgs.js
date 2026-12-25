@@ -36,8 +36,7 @@ module.exports = {
   calls: [
     LN({
       name: 'f01',
-      // handle upcoming change role:entity->sys:entity
-      pattern: 'sys:entity,role:entity,cmd:save,base:zed,name:foo',
+      pattern: 'sys:entity,cmd:save,base:zed,name:foo',
       params: {
         ent: {
           id$: 'f01',
@@ -55,7 +54,7 @@ module.exports = {
     }),
 
     LN({
-      pattern: 'sys:entity,role:entity,cmd:save,base:zed,name:foo',
+      pattern: 'sys:entity,cmd:save,base:zed,name:foo',
       params: {
         ent: {
           id: '`f01:out.id`',
@@ -84,7 +83,7 @@ module.exports = {
     //{ pattern: 'role:mem-store,cmd:dump' },
 
     LN({
-      pattern: 'sys:entity,role:entity,cmd:save,base:zed,name:foo',
+      pattern: 'sys:entity,cmd:save,base:zed,name:foo',
       params: {
         ent: {
           id: '`c01:out.child.id`',
@@ -100,7 +99,7 @@ module.exports = {
 
     /*
     LN({
-      pattern: 'sys:entity,role:entity,cmd:save,base:zed,name:foo',
+      pattern: 'sys:entity,cmd:save,base:zed,name:foo',
       params: {
         ent: {
           id: '`c01:out.child.id`',
@@ -160,7 +159,7 @@ module.exports = {
     LN({
       // print: true,
       name: 'cp01pog',
-      pattern: 'sys:entity,role:entity,cmd:load,base:zed,name:pog',
+      pattern: 'sys:entity,cmd:load,base:zed,name:pog',
       params: {
         id: '`cp01:out.entdep.child_id`',
       },
@@ -173,7 +172,7 @@ module.exports = {
     LN({
       // print: true,
       name: 'cp01qaz',
-      pattern: 'sys:entity,role:entity,cmd:load,base:zed,name:qaz',
+      pattern: 'sys:entity,cmd:load,base:zed,name:qaz',
       params: {
         id: '`cp01pog:out.qaz_id`',
       },

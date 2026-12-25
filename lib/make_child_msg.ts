@@ -1,10 +1,7 @@
 /* Copyright (c) 2020 voxgig and other contributors, MIT License */
-/* $lab:coverage:off$ */
 'use strict'
 
 import intern from './intern'
-
-/* $lab:coverage:on$ */
 
 
 export async function make_child_msg(this: any, msg: {
@@ -31,7 +28,7 @@ export async function make_child_msg(this: any, msg: {
   let parent_id =
     await intern.resolve_entity_id(seneca, msg, 'parent', { fail: true })
 
-  let parent_entity_spec = msg.parent.entity$ || { base$: msg.base, name$: msg.name }
+  let parent_entity_spec = msg.parent?.entity$ || { base$: msg.base, name$: msg.name }
   let parent_entity = seneca.entity(parent_entity_spec)
   let parent_entity2 = seneca.make(parent_entity_spec)
 
@@ -57,7 +54,7 @@ export async function make_child_msg(this: any, msg: {
       // TODO: function won't work over network - provide an option for named
       // functions defined in options
       child[fn] =
-        'function' === typeof ('rval') ? rval(fn, child, parent, msg) :
+        'function' === typeof rval ? rval(fn, child, parent, msg) :
           rval
     })
   }

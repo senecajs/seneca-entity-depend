@@ -1,8 +1,5 @@
 /* Copyright (c) 2020 voxgig and other contributors, MIT License */
-/* $lab:coverage:off$ */
 'use strict'
-
-/* $lab:coverage:on$ */
 
 
 const intern = {
@@ -33,7 +30,6 @@ const intern = {
   },
 
   // Look up entity by unique field value (say user.email)
-  // Depends on seneca-promisify
   async resolve_entity_id(
     seneca: any,
     msg: any,
