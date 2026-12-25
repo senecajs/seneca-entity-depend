@@ -6,7 +6,6 @@
 [![npm version](https://img.shields.io/npm/v/@seneca/entity-depend.svg)](https://npmjs.com/package/@seneca/entity-depend)
 [![build](https://github.com/senecajs/seneca-entity-depend/actions/workflows/build.yml/badge.svg)](https://github.com/senecajs/seneca-entity-depend/actions/workflows/build.yml)
 [![Known Vulnerabilities](https://snyk.io/test/github/senecajs/seneca-entity-depend/badge.svg)](https://snyk.io/test/github/senecajs/seneca-entity-depend)
-[![Coverage Status](https://coveralls.io/repos/github/senecajs/seneca-entity-depend/badge.svg?branch=main)](https://coveralls.io/github/senecajs/seneca-entity-depend?branch=main)
 [![Maintainability](https://api.codeclimate.com/v1/badges/0b1990c4264d66b01c50/maintainability)](https://codeclimate.com/github/senecajs/seneca-entity-depend/maintainability)
 [![DeepScan grade](https://deepscan.io/api/teams/5016/projects/14231/branches/259194/badge/grade.svg)](https://deepscan.io/dashboard#view=project&tid=5016&pid=14231&bid=259194)
 
@@ -15,15 +14,43 @@
 
 ## Install
 
+Version 0.7 requires Seneca 4, `@seneca/entity` 29 and
+`@seneca/entity-history` 0.8 (Node.js 24 or later). Seneca 3 users stay on
+`@seneca/entity-depend@0.6`.
+
 ```sh
-npm install @seneca/entity-depend
+npm install seneca@^4 @seneca/entity @seneca/entity-history @seneca/entity-depend
 ```
 
 ## Quick Example
 
+Load `@seneca/entity` and `@seneca/entity-history` before this plugin.
+
 ```js
-require('seneca')()
+const Seneca = require('seneca')
+
+const seneca = Seneca()
+  .use('@seneca/entity')
+  .use('@seneca/entity-history', { ents: ['base:shop'], wait: true })
   .use('@seneca/entity-depend')
+
+async function run() {
+  await seneca.ready()
+
+  const parent = await seneca.entity('shop/item', { x: 1, y: 'Y' }).save$()
+
+  // Make a copy of the parent that depends on the current parent version.
+  const out = await seneca.post('sys:entity,rig:depend,make:child', {
+    parent,
+    replace: { y: 'YY' },
+  })
+  console.log(out.child.data$(false)) // { x: 1, y: 'YY', id: ... }
+  console.log(out.entdep.parent_id === parent.id) // true
+
+  await seneca.close()
+}
+
+run()
 ```
 
 ## More Examples
@@ -46,7 +73,7 @@ If you're using this module and need help, you can:
 
 ### NOTE
 
-* Only works on _@seneca/entity-history_ enabled ents (as per `ent` option of _@seneca/entity-history_).
+* Only works on _@seneca/entity-history_ enabled ents (as per `ents` option of _@seneca/entity-history_).
 
 ### Message Tutorial
 
@@ -156,8 +183,12 @@ The [Senecajs org](https://github.com/senecajs/) encourages open participation. 
 
 ### Running tests
 
+The tests run on the Node.js test runner (Node.js 24 or later).
+
 ```sh
-npm run test
+npm install
+npm run build
+npm test
 ```
 
 ## Background

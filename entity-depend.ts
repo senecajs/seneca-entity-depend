@@ -1,12 +1,9 @@
 /* Copyright (c) 2020 voxgig and other contributors, MIT License */
-/* $lab:coverage:off$ */
 'use strict'
 
 import Doc from './entity-depend-doc'
 
 import { make_child_msg } from './lib/make_child_msg'
-
-/* $lab:coverage:on$ */
 
 // TODO: diff action
 

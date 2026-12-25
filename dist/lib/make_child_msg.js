@@ -1,17 +1,16 @@
 /* Copyright (c) 2020 voxgig and other contributors, MIT License */
-/* $lab:coverage:off$ */
 'use strict';
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.make_child_msg = void 0;
+exports.make_child_msg = make_child_msg;
 const intern_1 = __importDefault(require("./intern"));
-/* $lab:coverage:on$ */
 async function make_child_msg(msg) {
+    var _a;
     let seneca = this;
     let parent_id = await intern_1.default.resolve_entity_id(seneca, msg, 'parent', { fail: true });
-    let parent_entity_spec = msg.parent.entity$ || { base$: msg.base, name$: msg.name };
+    let parent_entity_spec = ((_a = msg.parent) === null || _a === void 0 ? void 0 : _a.entity$) || { base$: msg.base, name$: msg.name };
     let parent_entity = seneca.entity(parent_entity_spec);
     let parent_entity2 = seneca.make(parent_entity_spec);
     let parent = await parent_entity.load$(parent_id);
@@ -29,7 +28,7 @@ async function make_child_msg(msg) {
             // TODO: function won't work over network - provide an option for named
             // functions defined in options
             child[fn] =
-                'function' === typeof ('rval') ? rval(fn, child, parent, msg) :
+                'function' === typeof rval ? rval(fn, child, parent, msg) :
                     rval;
         });
     }
@@ -73,5 +72,4 @@ async function make_child_msg(msg) {
         entdep: entdep,
     };
 }
-exports.make_child_msg = make_child_msg;
 //# sourceMappingURL=make_child_msg.js.map
